@@ -179,3 +179,34 @@
 5. **预处理的信息损失**：中心裁剪丢掉画面两侧；EmbeddingGemma 2 内部把 224 的输入放大到 384，没有用上原始分辨率（HMDB51 原视频约 240p，影响有限）。
 6. **数值精度**：EmbeddingGemma 2 在 Metal GPU 上推理，与 CPU 结果的余弦相似度约 0.99；CLIP 用 fp16，与 fp32 的余弦相似度超过 0.9999。
 7. **只用了视觉**：没有使用音频和光流。
+
+## 8. 报告用图
+
+由 `python scripts/make_figures.py` 从 `results/runs/` 生成，输出到 `report/figures/`（PDF 给 LaTeX，PNG 用于预览）。图中文字是英文，可直接放进报告。sit/stand 图需要本地有 HMDB51 视频，其余两张只需要运行记录。
+
+**图 1：混淆矩阵**（`confusion_eg2_8f`，EmbeddingGemma 2，均匀 8 帧，线性头，3 个种子合计，按真实类别归一化为百分比）
+
+![confusion](../report/figures/confusion_eg2_8f.png)
+
+图注草稿：*Confusion matrix of EmbeddingGemma 2 with 8 uniformly sampled frames and mean pooling (HMDB51 split 1, averaged over 3 seeds, rows normalized). (a) All classes; red boxes mark the 8 most frequent confusions. (b) Zoom on the classes involved. The dashed block shows sit and stand: 46% of sit videos are predicted as stand and 28% of stand as sit, because mean pooling ignores frame order.*
+
+**图 2：帧数—准确率曲线**（`frames_vs_accuracy`，阴影为 3 个种子的 ±1 标准差）
+
+![frames](../report/figures/frames_vs_accuracy.png)
+
+- (a) CLIP，全部帧缓存，7 种采样，对应 §3 的表。
+- (b) EmbeddingGemma 2，在 16 个缓存帧里取 n 帧，对应 §5 的表；16 帧时池里的帧全部取到，所有策略相同（取自 §4 骨干对比）。
+- 实线是按时间位置取帧，虚线是按内容取帧。
+
+图注草稿：*Top-1 accuracy versus frames per video for each sampling strategy (mean ± std over 3 seeds). (a) CLIP ViT-B/16 with all decoded frames available. (b) EmbeddingGemma 2 restricted to 16 uniformly cached frames. Accuracy saturates at about 4 frames; content-based selection helps only when candidate frames are dense (semantic, 4 frames, in (a)), and farthest-point selection (diverse) is consistently worst.*
+
+**图 3：sit/stand 示例**（`sit_stand_examples`，每行是模型实际看到的 8 帧，t 为帧在视频中的相对时间）
+
+![sitstand](../report/figures/sit_stand_examples.png)
+
+- 前两行是错例：CharlieAndTheChocolateFactory（sit 判成 stand）、BIG_FISH（stand 判成 sit），3 个种子都判错。
+- 后两行是判对的对照：AMADEUS（sit）、RETURN_OF_THE_KING（stand）。判对时置信度也只有 0.38～0.40，说明模型在这两类之间本来就拿不准。
+- 括号里是 3 个种子的平均置信度。
+
+图注草稿：*The 8 frames seen by the model for two misclassified (top) and two correctly classified (bottom) sit/stand test videos (EmbeddingGemma 2, mean pooling). Sitting down and standing up share the same poses in opposite order, so an order-agnostic average cannot separate them; even correct predictions have low confidence.*
+

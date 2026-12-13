@@ -101,6 +101,7 @@ python -m actionrec.run configs/baseline.toml            # 4 次运行，几十�
 python -m actionrec.run configs/tune_linear.toml         # 28 次，几分钟
 python -m actionrec.run configs/sampling_ablation.toml   # 105 次，约 15 分钟
 python -m actionrec.run configs/sampling_pool16.toml     # 144 次，约 10 分钟（需要两个骨干的缓存）
+python scripts/make_figures.py                           # 报告用图，输出到 report/figures/（sit/stand 图需要视频）
 python -m actionrec.run configs/backbone_compare.toml    # 40 次，约 2 分钟（需要两个骨干的缓存）
 python -m actionrec.run configs/tune_linear_gemma.toml   # 28 次，约 2 分钟
 python -m actionrec.eval.summarize --out results/summary.md

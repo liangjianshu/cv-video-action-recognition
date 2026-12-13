@@ -46,9 +46,10 @@
 - **报告 Method 部分**：[method.md](method.md) 的第 3～7 节可以直接改写；第 8 节是 related work 素材。
 - **报告 Experiments 部分**：[experiments.md](experiments.md) 的表格和分析；第 7 节是 Limitations 素材。
 - **建议补充**
-  1. 混淆矩阵图（EmbeddingGemma 2，8 帧）。
-  2. 帧数—准确率曲线（各采样策略一条线，两个骨干各一张）。
-  3. sit/stand 错例的帧截图，可以用 video_id 找到原视频。
+  1. ~~混淆矩阵图（EmbeddingGemma 2，8 帧）~~ **已完成**：`report/figures/confusion_eg2_8f.pdf`。
+  2. ~~帧数—准确率曲线（各采样策略一条线，两个骨干各一张）~~ **已完成**：`report/figures/frames_vs_accuracy.pdf`。
+  3. ~~sit/stand 错例的帧截图~~ **已完成**：`report/figures/sit_stand_examples.pdf`。
+  - 三张图都由 `python scripts/make_figures.py` 生成，说明和图注草稿见 [experiments.md](experiments.md) §8。B 的融合方法做完后，可以在 sit/stand 图上加一行预测结果做前后对比。
   4. 采样策略的主要配对检验（McNemar）已在 experiments.md §3 给出，可以直接引用；如需其他组合，照同样方法计算。
 
 ## 待办与开放问题
